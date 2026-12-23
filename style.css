@@ -1,0 +1,864 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: white;
+  color: #152e4d;
+  font:
+    550 clamp(21px, 2.15vw, 36px)/1.45 "Manrope Variable",
+    system-ui,
+    sans-serif;
+}
+main {
+  min-height: 100dvh;
+  padding: 5vh 5vw;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+article {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+}
+section,
+aside {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68em;
+  align-items: center;
+}
+section {
+  max-width: min(90vw, 1100px);
+}
+aside {
+  color: #096e79;
+  font-size: 0.83em;
+  max-width: min(36vw, 530px);
+  border-left: 3px solid #a3dbdc;
+  padding-left: 1.3em;
+}
+.row {
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.row > span {
+  max-width: 100%;
+  padding: 0.13em 0.26em;
+  overflow: visible;
+  animation: write 0.92s ease-in-out;
+}
+.plain:only-child {
+  font-size: 1.28em;
+}
+.plain:has(.katex) {
+  font-size: 1.13em;
+}
+.plain:only-child:has(.katex) {
+  font-size: 1.68em;
+}
+.focus {
+  background: linear-gradient(
+    transparent 12%,
+    #ffed9f 12% 94%,
+    transparent 94%
+  );
+  color: #123b77;
+  font-weight: 750;
+}
+.pointing {
+  outline: 3px solid #09a091;
+  outline-offset: 0.18em;
+}
+.row.zoom {
+  font-size: 1.6em;
+}
+.diagram {
+  width: min(78vw, 810px);
+  font-size: 0.82em;
+}
+.diagram > span {
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+.diagram.zoom {
+  width: min(89vw, 1120px);
+  font-size: 1.12em;
+}
+svg,
+.solid {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 47vh;
+}
+.solid svg {
+  width: 100%;
+  height: auto;
+}
+.zoom svg,
+.zoom img {
+  max-height: 65vh;
+}
+svg text {
+  font-family: "Manrope Variable";
+  font-weight: 650;
+}
+.trace {
+  stroke-dasharray: 1;
+  animation: draw 1.1s ease-out;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(-5% 100% -5% -5%);
+  }
+  to {
+    clip-path: inset(-5% -5% -5% -5%);
+  }
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+.legend,
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65em;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.flow span,
+.mind b {
+  padding: 0.54em 0.86em;
+  background: #e6f1fe;
+  color: #144795;
+}
+.flow b {
+  color: #09827b;
+}
+.mind {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  text-align: left;
+}
+.mind > div {
+  border-left: 2px solid #a7c4de;
+  padding-left: 1em;
+}
+.mind > div div {
+  position: relative;
+  padding: 0.44em 0.1em;
+  font-weight: 750;
+}
+.mind > div div:before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 50%;
+  width: 0.75em;
+  height: 2px;
+  background: currentColor;
+}
+.timeline {
+  text-align: left;
+  list-style: none;
+  padding: 0 0 0 0.9em;
+  border-left: 2px solid #82b6d6;
+  margin: 0.25em 0;
+}
+.timeline li {
+  position: relative;
+  padding: 0.4em 0;
+  display: grid;
+  grid-template-columns: minmax(4em, auto) 1fr;
+  gap: 1em;
+}
+.timeline b {
+  color: #1765b5;
+}
+.timeline li:before {
+  content: "";
+  position: absolute;
+  left: calc(-1.15em - 1px);
+  top: 0.88em;
+  width: 0.5em;
+  height: 0.5em;
+  background: #078774;
+}
+.scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95em;
+}
+td,
+th {
+  padding: 0.55em 0.9em;
+  border-bottom: 1px solid #cfe0ee;
+  overflow-wrap: normal;
+}
+th {
+  background: #e3f1fd;
+  color: #144795;
+}
+figure {
+  margin: 0;
+  max-width: 100%;
+}
+img {
+  display: block;
+  max-height: 51vh;
+  max-width: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+figcaption {
+  margin-top: 0.6em;
+  font-size: max(13px, 0.6em);
+  color: #435a72;
+}
+a {
+  color: #105da8;
+}
+main p[role="alert"] {
+  font: 18px/1.5 system-ui;
+  color: #942422;
+}
+@media (max-width: 820px) {
+  body {
+    font-size: clamp(18px, 4.9vw, 25px);
+  }
+  main {
+    padding: 4vh 4vw;
+  }
+  article {
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+  }
+  section,
+  aside {
+    max-width: 100%;
+    width: 100%;
+  }
+  aside {
+    padding: 1em 0 0;
+    border-left: 0;
+    border-top: 2px solid #a3dbdc;
+    font-size: 0.94em;
+  }
+  .diagram,
+  .diagram.zoom {
+    width: 100%;
+    font-size: 0.94em;
+  }
+  .plain:only-child:has(.katex) {
+    font-size: 1.32em;
+  }
+  .flow {
+    flex-direction: column;
+    gap: 0.2em;
+  }
+  .flow b {
+    transform: rotate(90deg);
+  }
+  td,
+  th {
+    padding: 0.46em;
+  }
+  .timeline li {
+    gap: 0.5em;
+  }
+  .mind {
+    font-size: 0.95em;
+    gap: 0.75em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+svg text {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+@media (max-width: 600px) {
+  svg text {
+    font-size: clamp(21px, calc(600px * 13 / 354), 25px);
+    font-weight: 720;
+  }
+  svg[viewBox^="68"] text {
+    font-size: 18px;
+  }
+  .diagram {
+    width: 92vw;
+  }
+  .diagram svg {
+    max-height: none;
+  }
+  .flow b {
+    line-height: 1;
+  }
+}
+@media (max-width: 360px) {
+  svg text {
+    font-size: 25px;
+  }
+  svg[viewBox^="68"] text {
+    font-size: 20px;
+  }
+}
+.row.zoom.plain:only-child {
+  font-size: clamp(1.65em, 6vw, 2.45em);
+}
+.row.zoom.plain:only-child:has(.katex) {
+  font-size: clamp(1.75em, 6.8vw, 2.7em);
+}
+section:has(.zoom) {
+  width: min(90vw, 1120px);
+}
+@media (max-width: 600px) {
+  .row.zoom.plain:only-child:has(.katex) {
+    font-size: 1.65em;
+  }
+}
+
+.row:has(.formula) {
+  width: 100%;
+}
+.formula {
+  display: block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.formula .katex-display {
+  margin: 0;
+  overflow: visible;
+}
+.row:not(:last-child) .focus {
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
+section:has(.formula) {
+  width: min(90vw, 1100px);
+}
+article:has(aside) section {
+  max-width: 52vw;
+}
+@media (max-width: 820px) {
+  article:has(aside) section {
+    max-width: 100%;
+  }
+}
+
+.diagram[data-kind="flow"]:only-child .flow {
+  font-size: clamp(18px, 2.15vw, 35px);
+}
+.flow span,
+.flow b {
+  animation: write 0.48s ease-out both;
+}
+.flow :nth-child(2) {
+  animation-delay: 0.36s;
+}
+.flow :nth-child(3) {
+  animation-delay: 0.58s;
+}
+.flow :nth-child(n + 4) {
+  animation-delay: 0.85s;
+}
+
+.row[data-stream] > span {
+  animation: none;
+}
+.row[data-stream]
+  .katex-html
+  > :is(.katex-base, .base)
+  > :not(.katex-strut, .strut, .mspace),
+.written-word {
+  animation: appear 0.24s ease-out both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row[data-stream]
+    .katex-html
+    > :is(.katex-base, .base)
+    > :not(.katex-strut, .strut, .mspace),
+  .written-word {
+    animation: none;
+  }
+}
+
+.row[data-stream] :is(tbody tr, .timeline li, .mind > div > div) {
+  animation: appear 0.38s both;
+}
+.row[data-stream] :is(tbody tr, .timeline li, .mind > div > div):nth-child(2) {
+  animation-delay: 0.52s;
+}
+.row[data-stream] :is(tbody tr, .timeline li, .mind > div > div):nth-child(3) {
+  animation-delay: 1.04s;
+}
+.row[data-stream] :is(tbody tr, .timeline li, .mind > div > div):nth-child(4) {
+  animation-delay: 1.56s;
+}
+.row[data-stream]
+  :is(tbody tr, .timeline li, .mind > div > div):nth-child(n + 5) {
+  animation-delay: 2.08s;
+}
+
+.side-trace {
+  stroke-dasharray: 1;
+  animation: draw 0.53s ease-out both;
+}
+[data-theme="dark"] .side-trace {
+  stroke: #a13f0d;
+}
+
+.spoken-focus {
+  background: #ffe379 !important;
+  color: #102948 !important;
+  box-shadow: 0 0 0 0.06em #ffe379;
+}
+svg .spoken-focus {
+  filter: drop-shadow(0 0 5px #e28400);
+  box-shadow: none;
+}
+svg g.spoken-focus :is(rect, circle),
+svg path.spoken-focus,
+svg circle.spoken-focus {
+  stroke: #e25f0b;
+}
+svg g.spoken-focus :is(rect, circle),
+svg path.spoken-focus {
+  stroke-width: 5;
+}
+svg g.spoken-focus text {
+  fill: #bb3900;
+  font-weight: 850;
+}
+.session-bar + main {
+  justify-content: safe center;
+  min-height: 100dvh;
+  overflow-anchor: none;
+  padding-bottom: 4vh;
+}
+.session-bar + main article,
+.session-bar + main section {
+  width: min(100%, 1220px);
+  max-width: 100%;
+}
+.session-bar + main .diagram {
+  width: min(100%, 960px);
+}
+.session-bar + main section {
+  gap: 1.05em;
+}
+.row {
+  scroll-margin: 85px 0 24px;
+}
+main p.caption {
+  color: inherit;
+  max-width: 34ch;
+  margin: 1.2em auto;
+  padding: 0 1em;
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 560;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.session-bar + main p[role="alert"] {
+  font-size: 15px;
+}
+
+.lesson-page {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85em;
+}
+section > * + .lesson-page {
+  padding-top: 84px;
+  min-height: 96svh;
+}
+/* Leave air below the line being written while a long page scrolls. */
+section > .lesson-page:last-child {
+  padding-bottom: 12svh;
+}
+.lesson-page [data-role="result"].plain {
+  font-weight: 760;
+  color: #007664;
+}
+[data-theme="dark"] .lesson-page [data-role="result"].plain {
+  color: #4fedd2;
+}
+.lesson-page [data-role="result"].plain:before {
+  content: "";
+  display: block;
+  width: 1.8em;
+  height: 3px;
+  background: currentColor;
+}
+.lesson-page .plain[data-role="verify"] {
+  font-size: 0.85em;
+}
+
+.study-sources {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  width: 100%;
+}
+.study-sources a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* One model stays alongside the notes that refer to it. No ink over the drawing. */
+.lesson-page.illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: center;
+  justify-items: center;
+  align-content: center;
+}
+.recap {
+  display: contents;
+}
+.recap > .row {
+  opacity: 0.55;
+}
+.illustrated .lesson-aid {
+  min-width: 0;
+  width: 100%;
+  position: sticky;
+  top: 20svh;
+}
+.lesson-aid .flow {
+  flex-direction: column;
+  gap: 0.28em;
+  text-align: center;
+  font-size: clamp(15px, 1.6vw, 22px);
+}
+.lesson-aid .flow span {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lesson-aid .flow b {
+  transform: rotate(90deg);
+  line-height: 1;
+}
+.lesson-aid .flow:has(b) {
+  flex-wrap: nowrap;
+}
+.lesson-aid .flow:has(b) span {
+  padding: 0.34em 0.72em;
+}
+.illustrated .lesson-aid svg {
+  max-height: 54svh;
+}
+.lesson-reasoning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.8em;
+  font-size: clamp(19px, 2vw, 29px);
+  text-wrap: balance;
+}
+.lesson-reasoning .plain:only-child {
+  font-size: 1.09em;
+}
+.lesson-reasoning .plain:only-child:has(.katex) {
+  font-size: 1.26em;
+}
+@media (max-width: 880px) {
+  .lesson-page.illustrated {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.05em;
+  }
+  .illustrated .lesson-aid svg {
+    max-height: 39svh;
+  }
+  /* In one column it would slide over the lines below it. */
+  .illustrated .lesson-aid {
+    position: static;
+  }
+  .lesson-reasoning {
+    font-size: clamp(18px, 4.6vw, 24px);
+  }
+}
+article:has(aside) .lesson-page.illustrated {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* A table that supports the lesson is read from the same distance as the notes. */
+.lesson-aid table {
+  font-size: clamp(1.2rem, 2.1vw, 1.9rem);
+  margin-inline: auto;
+}
+.lesson-aid :is(td, th) {
+  padding: 0.55em 1.1em;
+  text-align: center;
+}
+/* Older lines fade out before they reach the buttons, instead of passing
+   behind them half covered. */
+.session-bar + main::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 84px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(white 74%, rgb(255 255 255 / 0));
+}
+[data-theme="dark"] .session-bar + main::before {
+  background: linear-gradient(black 74%, rgb(0 0 0 / 0));
+}
+/* What the learner has to answer stays in writing until the answer. */
+main p.question {
+  max-width: 30ch;
+  margin: 1.1em auto 0;
+  padding: 0.55em 1em;
+  background: #e6f1fe;
+  color: #0f3f86;
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 620;
+  text-align: center;
+  text-wrap: balance;
+}
+[data-theme="dark"] main p.question {
+  background: #122744;
+  color: #dbe8ff;
+}
+.inline-math {
+  display: inline-block;
+  margin-inline: 0.15em;
+  vertical-align: middle;
+}
+/* The picture of what is being told. Big when it is the news, and beside the
+   figure when a graph or a table has the word. */
+.scene {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+}
+.scene-frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgb(10 30 60 / 0.18);
+  animation: scene-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  max-height: 56svh;
+  object-fit: cover;
+  animation: scene-drift 26s ease-out both;
+}
+.scene figcaption {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0.86;
+}
+.scene small {
+  font-size: 0.72rem;
+  opacity: 0.55;
+}
+.scene small a {
+  color: inherit;
+}
+.scene.small {
+  margin: 0.9em auto 0;
+}
+.scene.small .scene-frame {
+  width: auto;
+}
+.scene.small img {
+  width: auto;
+  height: 25svh;
+}
+.scene.small small {
+  display: none;
+}
+.scene-lead .scene img {
+  max-height: 40svh;
+}
+.scene-lead > :not(.scene):not(.figure-caption) {
+  margin-top: 0.9em;
+  font-size: 0.82em;
+}
+.scene-lead .scene.explains:not(.small) img {
+  max-height: 50svh;
+}
+.scene-lead > .scroll {
+  font-size: 0.72em;
+}
+.illustrated .scene-lead > svg {
+  max-height: 24svh;
+}
+.illustrated .scene-beside > svg {
+  max-height: 42svh;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes scene-drift {
+  from {
+    transform: scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame,
+  .scene img {
+    animation: none;
+  }
+}
+@media (max-width: 880px) {
+  .scene img {
+    max-height: 32svh;
+  }
+  .scene.small {
+    display: none;
+  }
+}
+.lesson-lines {
+  display: contents;
+}
+/* The picture is tall. It stays whole under the buttons as the lines go up. */
+.illustrated .lesson-aid:has(.scene:not(.small)) {
+  top: 11svh;
+}
+/* A picture with names and arrows needs to be read, so it gets more of the page
+   and never moves. A touch brings it close. */
+.lesson-page.illustrated.explained {
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+}
+button.scene-frame {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.scene.explains:not(.small) img {
+  width: auto;
+  max-width: 100%;
+  max-height: 62svh;
+  margin-inline: auto;
+  object-fit: contain;
+  animation: none;
+}
+.scene.explains:not(.small) .scene-frame {
+  width: auto;
+  max-width: 100%;
+}
+.scene-lead .scene.explains img {
+  max-height: 50svh;
+}
+/* Beside a figure too, its names have to be read from the desk. A number line is
+   low and leaves it most of the column. */
+.illustrated .scene-beside:has(.scene.explains) > svg {
+  max-height: 33svh;
+}
+.scene.small.explains img {
+  height: auto;
+  max-width: 100%;
+  max-height: 37svh;
+  object-fit: contain;
+  /* The slow zoom hides the words at the edges. */
+  animation: none;
+}
+.scene-beside[data-aid="axis"] .scene.small.explains img {
+  max-height: 46svh;
+}
+.illustrated .lesson-aid:has(.scene.small.explains) {
+  top: 11svh;
+}
+button.scene-frame:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 0.55);
+  outline-offset: 4px;
+}
+.scene-near {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: rgb(8 18 34 / 0.9);
+  cursor: zoom-out;
+}
+.scene-near img {
+  max-width: 96vw;
+  max-height: 95svh;
+}
+@media (max-width: 880px) {
+  .lesson-page.illustrated.explained {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene.explains:not(.small) img {
+    max-height: 44svh;
+  }
+}

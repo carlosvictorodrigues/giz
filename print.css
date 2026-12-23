@@ -1,0 +1,121 @@
+/* The lesson on paper. It is drawn out of sight a moment before it is printed. */
+.paper {
+  position: absolute;
+  left: -400vw;
+  top: 0;
+  width: 180mm;
+  background: white;
+  color: #0f1c2e;
+  font: 500 11.5pt/1.5 "Manrope Variable", system-ui, sans-serif;
+}
+.paper header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12mm;
+  margin-bottom: 8mm;
+  padding-bottom: 3mm;
+  border-bottom: 1px solid #0f1c2e;
+}
+.paper header strong {
+  font-size: 16pt;
+  font-weight: 760;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.paper header span {
+  flex: none;
+  color: #566476;
+  font-size: 9.5pt;
+}
+.paper-part {
+  margin-bottom: 9mm;
+}
+.paper-part[data-side] {
+  display: grid;
+  grid-template-columns: 70mm minmax(0, 1fr);
+  gap: 9mm;
+  align-items: start;
+}
+.paper-side {
+  width: auto;
+  min-width: 0;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.paper-side svg,
+.paper-side canvas {
+  max-height: 68mm;
+}
+.paper-side figure {
+  margin: 0 0 4mm;
+}
+.paper-side img {
+  display: block;
+  width: 100%;
+  max-height: 80mm;
+  object-fit: contain;
+  object-position: left;
+}
+.paper-side :is(p, figcaption) {
+  margin: 2mm 0 0;
+  color: #566476;
+  font-size: 9pt;
+  line-height: 1.4;
+  text-align: left;
+}
+.paper .row {
+  align-items: flex-start;
+  margin: 0 0 3.6mm;
+  font-size: 11.5pt;
+  text-align: left;
+  break-inside: avoid;
+}
+.paper .row.plain:only-child,
+.paper .row.plain:has(.katex) {
+  font-size: 11.5pt;
+}
+.paper .row .formula {
+  font-size: 12.5pt !important;
+}
+.paper .row .katex-display,
+.paper .row .katex-display > .katex {
+  text-align: left;
+}
+.paper .row.diagram {
+  width: 100%;
+  font-size: 10pt;
+}
+.paper .row.diagram svg {
+  max-height: 68mm;
+}
+.paper .row[data-role="result"] {
+  color: #00604f;
+  font-weight: 750;
+}
+.paper .focus {
+  background: none;
+  color: inherit;
+}
+.paper * {
+  animation: none !important;
+  transition: none !important;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm;
+  }
+  html,
+  body {
+    background: white;
+  }
+  #root > :not(.paper) {
+    display: none !important;
+  }
+  .paper {
+    position: static;
+    width: auto;
+    print-color-adjust: exact;
+  }
+}

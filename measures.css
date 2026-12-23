@@ -1,0 +1,163 @@
+svg.measures {
+  --measure: #b53c0b;
+  --edge: #196ab4;
+  --light: #f2fcff;
+  --shade: #80c9fe;
+}
+[data-theme="dark"] .diagram svg.measures:not(.solid svg) {
+  filter: none;
+  --measure: #ffca55;
+  --edge: #77c3ff;
+  --light: #234968;
+  --shade: #0c2847;
+}
+.measures text {
+  font-size: 20px;
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 4px;
+  font-weight: 740;
+  pointer-events: none;
+}
+.measures text.measure-name {
+  fill: var(--measure);
+}
+.measures .side-trace,
+[data-theme="dark"] .measures .side-trace {
+  stroke: var(--measure);
+}
+.measures .handle {
+  touch-action: none;
+  cursor: grab;
+}
+.measures .handle:active {
+  cursor: grabbing;
+}
+
+svg.measures.section-diagram {
+  --original: #075cab;
+  --offset: #713cbd;
+  --ink: #102c47;
+  --paper: white;
+  --measure: #b94a04;
+}
+[data-theme="dark"] .diagram svg.measures.section-diagram:not(.solid svg) {
+  --original: #60ccff;
+  --offset: #d1a4ff;
+  --ink: #f6f8fc;
+  --paper: black;
+  --measure: #ffca55;
+}
+svg.measures.section-diagram text {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  stroke-width: 3px;
+}
+svg.measures.section-diagram .handle:focus-visible {
+  outline: 2px dashed var(--measure);
+  outline-offset: 3px;
+}
+
+/* Pictures that grow line by line. */
+svg.measures.figure,
+.figure.on-shape {
+  --curve: #1b65ce;
+  --hot: #b94a04;
+  --ink: #102c47;
+  --soft: #6c8197;
+  --grid: #dce7f3;
+  --paper: white;
+  --second: #078774;
+}
+[data-theme="dark"] .diagram svg.measures.figure:not(.solid svg),
+[data-theme="dark"] .diagram .figure.on-shape {
+  --curve: #60ccff;
+  --hot: #ffca55;
+  --ink: #f6f8fc;
+  --soft: #9fb4cc;
+  --grid: #1c2a3b;
+  --paper: black;
+  --second: #6fe0b9;
+}
+.figure path,
+.figure line {
+  fill: none;
+}
+.figure .figure-grid { stroke: var(--grid); stroke-width: 1; }
+.figure .figure-axis { stroke: var(--soft); stroke-width: 2; }
+.figure .figure-curve { stroke: var(--curve); stroke-width: 4.5; }
+.figure .figure-line { stroke: var(--hot); stroke-width: 3.6; }
+.figure .figure-other { stroke: var(--second); stroke-width: 3.6; }
+.figure .figure-leg { stroke: var(--second); stroke-width: 3; stroke-dasharray: 7 6; }
+.figure .figure-guide { stroke: var(--soft); stroke-width: 1.8; stroke-dasharray: 5 6; }
+.figure .figure-guide.strong { stroke: var(--second); stroke-width: 2.6; }
+.figure .figure-area { fill: var(--hot); fill-opacity: 0.28; stroke: none; }
+.figure .figure-strip { fill: var(--hot); fill-opacity: 0.22; stroke: var(--hot); stroke-width: 1.6; animation: mark-in 0.4s both; }
+.figure .figure-dot { fill: var(--hot); stroke: var(--paper); stroke-width: 2; }
+.figure .figure-base-dot { fill: var(--curve); stroke: var(--paper); stroke-width: 2; }
+.figure .figure-interval { stroke: var(--hot); stroke-width: 9; stroke-linecap: round; opacity: 0.75; }
+.figure .figure-jump { stroke: var(--hot); stroke-width: 3.4; }
+.figure .figure-arrow { fill: var(--hot); }
+.figure text.figure-label { font-size: 21px; }
+.figure text.figure-label.big { font-size: 27px; }
+.figure text.hot { fill: var(--hot); }
+.figure text.figure-tick { font-size: 15px; font-weight: 600; fill: var(--soft); }
+.figure text.figure-tick.large { font-size: 19px; fill: var(--ink); }
+.figure text.figure-axis-name { font-size: 17px; font-weight: 700; fill: var(--soft); }
+.figure-mark { animation: mark-in 0.5s both; transition: opacity 0.5s; }
+.figure-mark.old { opacity: 0.58; animation: none; }
+.figure-piece rect { stroke: var(--paper); stroke-width: 3; fill: var(--curve); fill-opacity: 0.32; transition: fill-opacity 0.4s; }
+.figure-piece rect[data-tone="1"], .figure-piece rect[data-tone="2"] { fill: var(--second); }
+.figure-piece rect[data-tone="3"] { fill: var(--hot); }
+.figure-piece.waiting rect { fill-opacity: 0.06; stroke: var(--soft); stroke-width: 1.4; stroke-dasharray: 6 6; }
+.figure-piece.hot rect { fill-opacity: 0.62; }
+.figure-piece text { animation: mark-in 0.5s both; }
+/* A piece goes from one place to the other in front of the learner. */
+.piece { transform-box: view-box; transform-origin: 0 0; transition: transform 1.5s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.5s; }
+.piece path { fill: var(--curve); fill-opacity: 0.34; stroke: var(--curve); stroke-width: 0; stroke-linejoin: round; transition: fill-opacity 0.4s, stroke-width 0.5s; }
+.piece path[data-tone="1"] { fill: var(--second); stroke: var(--second); }
+.piece path[data-tone="2"] { fill: var(--hot); stroke: var(--hot); }
+.piece path[data-tone="3"] { fill: var(--ink); fill-opacity: 0.1; stroke: var(--ink); }
+.pieces.cut .piece path { stroke-width: 2; }
+.piece.hot path { fill: var(--hot); stroke: var(--hot); fill-opacity: 0.62; }
+.piece.away { opacity: 0; }
+.pieces .piece path.piece-grid { fill: none; stroke-width: 1; stroke-opacity: 0.45; }
+.piece-outline { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.piece-guide { stroke: var(--soft); stroke-width: 1.8; stroke-dasharray: 5 6; }
+.piece-size { stroke: var(--ink); stroke-width: 2.2; }
+@media (prefers-reduced-motion: reduce) {
+  .piece { transition: opacity 0.2s; }
+}
+.figure-caption {
+  margin: 0.35em auto 0;
+  text-align: center;
+  font-size: clamp(16px, 1.45vw, 21px);
+  opacity: 0.86;
+  animation: mark-in 0.5s both;
+  text-wrap: balance;
+}
+.lesson-aid :not(g).waiting { visibility: hidden; }
+.lesson-aid .focus-item { box-shadow: inset 0 0 0 3px #da6528; }
+.lesson-aid td.focus-item { }
+@keyframes mark-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .figure *, .figure-caption { animation: none !important; transition: none !important; }
+}
+/* What was drawn before, small, under the picture of the moment. */
+.figure-earlier {
+  display: flex;
+  justify-content: center;
+  gap: 1.2em;
+  margin-top: 0.7em;
+  opacity: 0.72;
+  animation: mark-in 0.6s both;
+}
+.figure-earlier > div { flex: 0 1 56%; min-width: 0; }
+.illustrated .lesson-aid .figure-earlier svg { max-height: 25svh; width: 100%; }
+.illustrated .lesson-aid:has(.figure-earlier) > svg { max-height: 43svh; }
+/* Half the size on the board, so the letters are drawn larger to be read. */
+.figure-earlier svg text { font-size: 32px !important; }
+.figure-earlier svg text.figure-tick { font-size: 25px !important; }
+.figure-earlier .figure text.figure-axis-name { display: none; }
+.figure-earlier * { animation: none !important; }
+@media (max-width: 880px) { .figure-earlier { display: none; } }

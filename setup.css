@@ -1,0 +1,991 @@
+/* The first screen, the bars of the lesson and the drawers. One idea: an open
+   notebook. The text of the ruled page sits on its lines, 36 px apart. */
+body {
+  --ink: #0f1c2e;
+  --muted: #566476;
+  --line: #d3dbe4;
+  --paper: #ffffff;
+  --wash: #f3f6f9;
+  --blue: #1449b8;
+  --blue-deep: #0e388f;
+  --on-blue: #ffffff;
+  --red: #a8283a;
+  --sheet: #fbfcfe;
+  --rule: #dce6f1;
+  --margin: #e9b3ae;
+  --shade: rgb(15 28 46 / 0.12);
+}
+[data-theme="dark"] body {
+  --ink: #f1f5fa;
+  --muted: #a3b1c2;
+  --line: #2b3646;
+  --paper: #06080c;
+  --wash: #10161f;
+  --blue: #8db3ff;
+  --blue-deep: #b2ccff;
+  --on-blue: #071429;
+  --red: #ff9da5;
+  --sheet: #0a0e14;
+  --rule: #18212d;
+  --margin: #5c3236;
+  --shade: rgb(0 0 0 / 0.6);
+}
+:is(.entry, .drawer, .dock, .session-bar, .camera, .notice, .pages, .drop) {
+  font: 500 16px/1.5 "Manrope Variable", system-ui, sans-serif;
+  color: var(--ink);
+}
+:is(.entry, .drawer, .dock, .session-bar, .camera, .notice, .pages) :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+.icon {
+  display: block;
+  flex: none;
+}
+:is(.entry, .drawer, .dock, .session-bar, .camera, .pages, .task-bar, .task-choices) :is(button, a, input, summary):focus-visible,
+.notice:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Buttons. One is full, the others are only text with a line under them. */
+button.act,
+button.quiet,
+button.link {
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+button.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--blue);
+  color: var(--on-blue);
+}
+button.act:hover:not(:disabled) {
+  background: var(--blue-deep);
+}
+button.act:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.quiet,
+button.link {
+  padding: 6px 0;
+  background: none;
+  color: var(--blue);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+button.quiet:hover,
+button.link:hover {
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+button.quiet.danger {
+  color: var(--red);
+}
+button.link {
+  padding: 0;
+  font-weight: 600;
+}
+.line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+p.hint,
+p.wrong,
+.entry p.wrong {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+p.wrong,
+.entry p.wrong {
+  color: var(--red);
+  font-weight: 600;
+}
+:is(.entry, .drawer) a {
+  color: var(--blue);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* The on and off button. The sign has its own cell, as a switch on a wall. */
+button.power {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  height: 62px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+button.power:hover {
+  background: var(--blue-deep);
+}
+button.power i {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.24);
+}
+[data-theme="dark"] button.power i {
+  box-shadow: inset -1px 0 0 rgb(7 20 41 / 0.2);
+}
+button.power span {
+  display: grid;
+  place-items: center;
+  padding: 0 28px;
+}
+
+/* First screen. */
+.entry {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(400px, 0.82fr);
+  background: var(--paper);
+}
+.entry-page {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 5vw, 76px);
+  padding-bottom: 28px;
+}
+.entry-main {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.entry h1 {
+  margin: 0 0 0 -0.05em;
+  font-size: clamp(88px, 13vw, 190px);
+  font-weight: 780;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+.entry-main > p.entry-what {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(21px, 1.9vw, 28px);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.entry-power {
+  display: flex;
+  margin-top: 8px;
+}
+.entry-power .cost > button {
+  height: 62px;
+}
+.entry-power .cost dl {
+  right: auto;
+  left: 0;
+  z-index: 2;
+}
+.entry-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+}
+.entry-foot > span {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+button.tune {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tools {
+  flex: none;
+  display: flex;
+}
+.tools button + button {
+  margin-left: -1px;
+}
+button.tune:hover {
+  position: relative;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Ruled paper. */
+.ruled {
+  --step: 36px;
+  --edge: 56px;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--edge) - 1px), var(--margin) calc(var(--edge) - 1px) var(--edge), transparent var(--edge)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--step) - 1px), var(--rule) calc(var(--step) - 1px) var(--step));
+}
+.entry-sheet {
+  border-left: 1px solid var(--line);
+  padding: calc(var(--step) * 3) 40px var(--step) calc(var(--edge) + 28px);
+}
+.photos {
+  display: flex;
+  flex-direction: column;
+  max-width: 460px;
+}
+.photos h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 36px;
+}
+.photos > p:not(.hint, .wrong) {
+  margin: 0 0 36px;
+  font-size: 17px;
+  line-height: 36px;
+}
+.photos > p.hint,
+.photos > p.wrong {
+  min-height: 36px;
+  padding-top: 8px;
+}
+.ways {
+  display: grid;
+  margin-bottom: 36px;
+}
+.photos[data-some] .ways {
+  margin: 36px 0 0;
+}
+.ways button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-top-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s, padding 0.16s;
+}
+.ways button:first-child {
+  border-top-width: 1px;
+}
+.photos[data-some] .ways button {
+  height: 54px;
+  font-size: 15px;
+}
+.ways button .icon {
+  color: var(--blue);
+}
+.ways button:hover:not(:disabled) {
+  background: var(--wash);
+  padding-left: 24px;
+}
+.ways button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Photos already here: prints on the page. */
+.prints {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 18px 16px;
+  padding-top: 24px;
+}
+.print {
+  position: relative;
+  margin: 0;
+  padding: 8px 8px 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 22px -12px var(--shade);
+  animation: laid 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.print[data-now] {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+@keyframes laid {
+  from {
+    transform: translateY(-14px) rotate(-1.4deg);
+    opacity: 0;
+  }
+}
+.print-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.print figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding: 7px 0 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.print figcaption em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 550;
+}
+.print figcaption em[data-bad] {
+  color: var(--red);
+}
+.print > .quiet {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.print-out {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.print-out:hover {
+  background: var(--red);
+  color: var(--paper);
+}
+.found {
+  display: grid;
+  padding-top: 36px;
+}
+.found h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 36px;
+  font-weight: 720;
+}
+.found button {
+  display: grid;
+  gap: 2px;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-bottom-width: 0;
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+.found button:last-child {
+  border-bottom-width: 1px;
+}
+.found button:hover {
+  background: var(--wash);
+}
+.found button[aria-current] {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.found b {
+  font-size: 15px;
+}
+.found span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shutter,
+.phone-link {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin: 18px 0 36px;
+  padding: 16px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.shutter video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #0b1119;
+}
+.phone-link img {
+  width: min(100%, 260px);
+  padding: 8px;
+  background: white;
+}
+.phone-link details {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* The key. */
+.key-form {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 560px);
+}
+.key-form label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.field {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.field:focus-within {
+  box-shadow: 0 0 0 1px var(--blue);
+  border-color: var(--blue);
+}
+.field:has([aria-invalid="true"]) {
+  border-color: var(--red);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 58px;
+  padding: 0 18px;
+  border: 0;
+  outline: 0 !important;
+  background: none;
+}
+.field .quiet {
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.field .act {
+  min-height: 0;
+}
+
+/* Bars of the lesson. */
+.session-bar {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 3;
+}
+/* The lines that go up end under the paper, and not behind the button. */
+.session-bar::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(max(16px, env(safe-area-inset-top)) + 72px);
+  background: linear-gradient(var(--paper) 74%, transparent);
+  pointer-events: none;
+}
+.session-bar button.power {
+  height: 46px;
+  font-size: 15px;
+}
+.session-bar button.power i {
+  width: 46px;
+}
+.session-bar button.power span {
+  padding: 0 18px;
+}
+.session-bar button.power.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.session-bar button.power.active i {
+  color: var(--red);
+  box-shadow: inset -1px 0 0 var(--line);
+}
+.session-bar button.power.active:hover {
+  box-shadow: 0 0 0 1px var(--red);
+}
+.session-bar + .dock {
+  position: fixed;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: flex;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.dock button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px 0 13px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.dock button.tune {
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.dock button:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+main p.waiting {
+  color: var(--muted);
+}
+
+/* The drawer. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(15 28 46 / 0.26);
+  animation: veil 0.2s;
+}
+[data-theme="dark"] .veil {
+  background: rgb(0 0 0 / 0.55);
+}
+.drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(500px, 100vw);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--paper);
+  box-shadow: -1px 0 0 var(--line), -30px 0 70px var(--shade);
+  outline: 0;
+  animation: drawer 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.drawer.ruled {
+  background-color: var(--sheet);
+  background-attachment: local;
+  padding: 72px 28px 36px calc(var(--edge) + 20px);
+}
+.drawer-out {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.drawer-out:hover {
+  color: var(--blue);
+}
+@keyframes drawer {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+.settings {
+  padding: 19px 32px 40px;
+}
+.settings h2 {
+  margin: 0 0 28px;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+.fold {
+  border-top: 1px solid var(--line);
+}
+.fold:last-child,
+.fold:has(+ .hint) {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.fold > button[aria-expanded] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.fold > button strong {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 680;
+}
+.fold > button span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.fold > button .icon {
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.fold > button[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+.fold > button:hover strong {
+  color: var(--blue);
+}
+.fold-body {
+  display: grid;
+  gap: 16px;
+  padding: 0 0 28px;
+}
+.fold-body .field {
+  flex-wrap: wrap;
+}
+.fold-body .field input {
+  height: 50px;
+}
+.fold-body .field .act {
+  flex: 1 1 100%;
+  min-height: 48px;
+}
+.fold-body > button.quiet {
+  justify-self: start;
+}
+.model {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.model label {
+  font-size: 15px;
+  font-weight: 680;
+}
+.model p.hint {
+  margin: 2px 0 9px;
+  font-size: 13px;
+}
+.combo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.combo input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  font-size: 14px;
+  font-weight: 600;
+}
+.combo input:hover {
+  border-color: var(--muted);
+}
+.combo .quiet {
+  font-size: 13px;
+}
+.combo ul {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  max-height: 232px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--ink), 0 18px 34px -12px var(--shade);
+}
+.combo li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.combo li:is(:hover, [data-at]) {
+  background: var(--wash);
+}
+.combo li[aria-selected="true"] {
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.combo li span {
+  color: var(--muted);
+  font-weight: 500;
+}
+/* While a photo is being dragged over the window. */
+.drop {
+  position: fixed;
+  inset: 14px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--blue);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  pointer-events: none;
+}
+.drop strong {
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+@media (max-width: 860px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .entry-page {
+    padding: 44px 24px 28px;
+  }
+  .entry-main {
+    gap: 20px;
+  }
+  .entry h1 {
+    font-size: 104px;
+  }
+  .entry-power {
+    width: 100%;
+  }
+  .entry-power > .power,
+  .entry-power > .power span {
+    flex: 1;
+  }
+  .entry-sheet {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 36px 20px 36px 48px;
+  }
+  .ruled {
+    --edge: 32px;
+  }
+  .photos {
+    max-width: none;
+  }
+  .field {
+    flex-wrap: wrap;
+  }
+  .field .act {
+    flex: 1 1 100%;
+    min-height: 52px;
+  }
+  .session-bar {
+    top: 10px;
+    right: 10px;
+  }
+  .session-bar + .dock {
+    left: 10px;
+    bottom: 10px;
+  }
+  .drawer.ruled {
+    padding-inline: 48px 18px;
+  }
+  .settings {
+    padding-inline: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .veil,
+  .print {
+    animation: none;
+  }
+}
+/* Under a heading that already says it, the name of the field is only for who
+   does not see the screen. */
+.fold-body .key-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (pointer: coarse) {
+  .entry .photos:not([data-some]) > p.hint {
+    display: none;
+  }
+}
+
+/* What the lesson has cost. */
+.session-bar {
+  display: flex;
+  align-items: stretch;
+}
+.cost {
+  position: relative;
+}
+.cost > button {
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cost > button:is(:hover, [aria-expanded="true"]) {
+  color: var(--ink);
+}
+.cost dl {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 290px;
+  margin: 0;
+  padding: 8px 18px 16px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -16px var(--shade);
+}
+.cost dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.cost dt {
+  color: var(--muted);
+}
+.cost dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cost dl p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The lessons that were given. */
+.saved {
+  max-width: 560px;
+  margin-top: 28px;
+}
+.saved h2 {
+  margin: 0;
+  padding-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.saved ul {
+  max-height: 212px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.saved li {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+/* In a low window the list gives its place to the buttons under it. */
+@media (min-width: 861px) {
+  .saved ul {
+    max-height: clamp(104px, calc(100dvh - 610px), 260px);
+  }
+}
+.saved li button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.saved li > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  text-align: left;
+}
+.saved li > button:first-child:hover span {
+  color: var(--blue);
+}
+.saved li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved time {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+button.saved-out {
+  flex: none;
+  width: 44px;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+button.saved-out:hover {
+  color: var(--red);
+}
+.dock button {
+  white-space: nowrap;
+}
+.dock button + button {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+@media (max-width: 520px) {
+  .session-bar + .dock button:not(:first-child, .tune) span {
+    display: none;
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Fotos da aula</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --edge: 32px;
+        margin: 0 auto;
+        min-height: 100vh;
+        max-width: 560px;
+        padding: 36px 20px 36px 48px;
+        color: #0f1c2e;
+        background-color: #fbfcfe;
+        background-image:
+          linear-gradient(to right, transparent calc(var(--edge) - 1px), #e9b3ae calc(var(--edge) - 1px) var(--edge), transparent var(--edge)),
+          repeating-linear-gradient(to bottom, transparent 0 35px, #dce6f1 35px 36px);
+        font: 16px/36px system-ui, sans-serif;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 36px;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 0 0 36px;
+      }
+      strong {
+        color: #566476;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 72px;
+        padding: 0 18px;
+        border: 1px solid #d3dbe4;
+        border-bottom-width: 0;
+        background: white;
+        color: inherit;
+        font: 650 17px system-ui, sans-serif;
+        text-align: left;
+      }
+      button:last-of-type,
+      #on {
+        border-bottom-width: 1px;
+      }
+      button:first-of-type {
+        border-color: #1449b8;
+        background: #1449b8;
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      button#off {
+        border: 1px solid #a8283a;
+        color: #a8283a;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      video {
+        display: block;
+        width: 100%;
+        max-height: 42vh;
+        margin-bottom: 18px;
+        background: #0b1119;
+      }
+      small {
+        display: block;
+        margin-top: 24px;
+        color: #566476;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      output {
+        display: block;
+        min-height: 36px;
+        margin-top: 14px;
+        font-weight: 600;
+      }
+      #thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      img {
+        width: 60px;
+        height: 78px;
+        padding: 4px;
+        object-fit: cover;
+        background: white;
+        box-shadow: 0 0 0 1px #d3dbe4;
+      }
+    </style>
+  </head>
+  <body>
+    <strong id="status">Conectando</strong>
+    <h1>Fotos da aula</h1>
+    <p id="intro">
+      As fotos enviadas daqui aparecem na aula aberta no computador.
+    </p>
+    <video muted autoplay playsinline hidden></video>
+    <input
+      id="snap"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      hidden
+    /><input id="pick" type="file" accept="image/*" multiple hidden />
+    <button id="photo" disabled>Tirar foto</button
+    ><button id="gallery" disabled>Escolher da galeria</button>
+    <button id="on" disabled>Filmar ao vivo</button
+    ><button id="off" hidden>Parar a filmagem</button>
+    <output aria-live="polite"></output>
+    <div id="thumbs"></div>
+    <small
+      >As fotos ficam salvas no computador e são enviadas à OpenAI para leitura
+      durante a aula. O vídeo só é transmitido enquanto a filmagem está ativa, e
+      o microfone do celular não é usado.</small
+    >
+    <script src="/phone.js"></script>
+  </body>
+</html>

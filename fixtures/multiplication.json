@@ -1,0 +1,41 @@
+{
+ "state": "answer",
+ "steps": [
+  {
+   "role": "setup",
+   "line": "Calculamos 24 × 17, em que 17 = 10 + 7.",
+   "speech": "Vamos separar 17 em 10 mais 7 para facilitar a multiplicação."
+  },
+  {
+   "role": "method",
+   "line": "24 × 17 = 24 × 10 + 24 × 7 = 240 + 168.",
+   "speech": "Distribuímos 24: são 240 mais 168."
+  },
+  {
+   "role": "result",
+   "line": "24 × 17 = 408.",
+   "speech": "A resposta é 408."
+  },
+  {
+   "role": "verify",
+   "line": "24 × 17 = 408; 408 / 17 = 24.",
+   "speech": "Conferindo pela operação inversa, 408 dividido por 17 resulta em 24."
+  }
+ ],
+ "outline": {
+  "kind": "chain",
+  "labels": [
+   "Separar 17",
+   "Multiplicar cada parcela",
+   "Somar os resultados"
+  ]
+ },
+ "checks": [
+  "24*10=240",
+  "24*7=168",
+  "240+168=408"
+ ],
+ "ask": "",
+ "check": "",
+ "answer": ""
+}

@@ -1,0 +1,36 @@
+/* What changes on the board in the dark. The bars and the drawers take their
+   colours from setup.css. */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="dark"] body {
+  background: #000;
+  color: #fff;
+}
+[data-theme="dark"] .focus {
+  background: #594817;
+  color: #fff4b4;
+}
+[data-theme="dark"] :is(th, .flow span, .mind b) {
+  background: #1c324e;
+  color: #daeaff;
+}
+[data-theme="dark"] .choice {
+  background: #162e4f;
+  color: white;
+}
+[data-theme="dark"] :is(.flow b, aside) {
+  color: #66e5ca;
+}
+[data-theme="dark"] main figcaption {
+  color: #c2d1e1;
+}
+[data-theme="dark"] main :is(a, .timeline b) {
+  color: #99c6ff;
+}
+[data-theme="dark"] main p[role="alert"] {
+  color: #ffb2ab;
+}
+[data-theme="dark"] .diagram svg:not(.solid svg) {
+  filter: invert(1) hue-rotate(180deg);
+}
