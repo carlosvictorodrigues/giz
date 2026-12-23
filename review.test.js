@@ -32,6 +32,7 @@ function setup(opts = {}) {
       });
     if (name === "review") {
       const payload = JSON.parse(body.input);
+      if (opts.holds > 0 && opts.holds--) return answers({ review: "hold", coverage: "covered", consistency: "error" });
       return answers({
         review:
           opts.verdict ||
@@ -141,6 +142,21 @@ test("ramos degradados, conflito e contingência auditada", async () => {
   assert.equal(held.review.status, "conflict");
   assert.deepEqual(held.plan.rows, []);
   assert.ok(held.plan.noBoard);
+});
+test("resposta recusada antes de ir ao ar é escrita de novo no servidor, com o motivo e os mesmos dados", async () => {
+  const x = setup({ holds: 1 }), r = await x.run(), boards = x.calls.filter((c) => c.name === "board").map((c) => c.body);
+  assert.equal(r.review.status, "accepted");
+  assert.ok(!r.plan.retry && !r.plan.tentou);
+  assert.equal(boards.length, 2);
+  const [first, second] = boards.map((b) => JSON.parse(b.input));
+  assert.ok(!first.route.recusado && second.route.recusado.motivo && /56/.test(second.route.recusado.versao));
+  assert.equal(first.question, second.question);
+  // A questão do aluno continua a mesma. Só exercício inventado pode mudar de caso.
+  assert.match(boards[1].instructions, /com os mesmos dados/);
+  assert.doesNotMatch(boards[1].instructions, /com outro caso/);
+  // Recusada duas vezes, ela não vai ao ar, e a página sabe que já houve outra tentativa.
+  const y = setup({ verdict: "hold" }), held = await y.run();
+  assert.deepEqual([held.review.status, held.plan.retry, held.plan.tentou, y.calls.filter((c) => c.name === "board").length], ["conflict", true, true, 2]);
 });
 test("permite pedir dado indispensável e preserva apenas voz", async () => {
   const r = await setup({

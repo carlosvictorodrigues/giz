@@ -118,8 +118,8 @@ export const resting = () => Date.now() < restingUntil;
 // in the place of each, and the exchange happens in one place only.
 export const roles = {
   voz: { model: "gpt-live-1.2", nome: "Voz", faz: "Escuta o aluno e fala durante a aula. Responde pela maior parte do custo." },
-  escrita: { model: strong, nome: "Conteúdo da aula", faz: "Escreve a abertura e as explicações e verifica os fatos." },
-  passos: { model: quick, nome: "Etapas intermediárias", faz: "Interpreta o que o aluno disse, revisa as linhas e monta as figuras." },
+  escrita: { model: strong, nome: "Conteúdo da aula", faz: "Escreve as explicações, revisa o plano da aula e confere fatos e imagens." },
+  passos: { model: quick, nome: "Etapas intermediárias", faz: "Interpreta o que o aluno disse, escreve a abertura, revisa as linhas e escolhe as figuras." },
   leitura: { model: quick, nome: "Leitura de fotos", faz: "Transcreve o enunciado das fotos enviadas." },
   imagem: { model: "gpt-image-2.5-flare", nome: "Imagens", faz: "Gera as ilustrações que acompanham a explicação." },
   pesquisa: { model: "gpt-5.4-mini", nome: "Pesquisa na web", faz: "Busca fontes quando o assunto depende de informação atual." },

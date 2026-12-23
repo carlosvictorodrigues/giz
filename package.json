@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Professor ao vivo por voz, com lousa, para o ensino fundamental e médio.",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --test-force-exit",
     "diagnostico": "node diagnostics.js",
     "start": "node start.js",
     "aula": "node start.js --troca-codigo",

@@ -60,6 +60,14 @@ for (const [i, [name, fail]] of Object.entries(failures).entries())
       JSON.stringify(r.board.timeline),
     );
   });
+test("se o servidor já tentou duas vezes, a página não pede uma terceira nem anuncia espera", async (t) => {
+  const r = await sessao(t, { plan: () => ({ ...held(), tentou: true }) });
+  await ask(r, requests[3]);
+  await r.clock.advance(5000);
+  assert.equal(r.state.plans.length, 1);
+  assert.equal(waits(r), 0);
+  assert.match(cues(r)[0], /Por qual parte você quer que eu comece\?/);
+});
 test("duas falhas seguidas não viram laço e terminam com uma saída clara", async (t) => {
   const r = await sessao(t, { plan: () => held() });
   await ask(r, requests[3]);

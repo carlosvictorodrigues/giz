@@ -317,7 +317,7 @@ export async function planTurn(
         ? "\nRespeite o limite da pergunta. Não estenda um percurso, mecanismo ou período além do trecho solicitado. Inclua os elos necessários. Antes de concluir, compare cada fala com o que está escrito. Mantenha cada quantidade ligada à grandeza correta inclusive na conferência. Responda a todos os pedidos e nomeie as ligações essenciais do mecanismo. Narre diretamente ao aluno, sem instruções de bastidores. Use vírgula decimal."
         : "") +
       coaching(route, context) +
-      (route.recusado ? "\nroute.recusado traz a versão anterior deste mesmo pedido, que o revisor recusou, e o motivo. Escreva outra, mais simples, com outro caso, sem esse problema." : "") +
+      (route.recusado ? "\nroute.recusado traz a versão anterior deste mesmo pedido, que o revisor recusou, e o motivo. " + (["practice", "hint"].includes(route.format) ? "Escreva outra, mais simples, com outro caso, sem esse problema." : "Responda ao mesmo pedido, com os mesmos dados, sem repetir esse erro. Refaça a parte apontada desde o começo e deixe de fora o que não tiver certeza.") : "") +
       profile(context.settings) +
       (!draw && !block && context.coordinated
         ? "\n" + instruction(goal, context) + "\n" + (commitments[route.format] || "")

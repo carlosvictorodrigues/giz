@@ -1038,14 +1038,18 @@ export const teachTurn = (call, question, context, budget, signal, photos = [], 
     const shelf = {},
       began = performance.now();
     let out = await teach(call, question, context, budget, signal, photos, emit || preview, mark, progressive, shelf);
-    // An exercise and a hint are one or two lines, written in two seconds. The one
-    // that was refused is written again here, by who knows why it was refused. The
-    // page used to ask for the same thing again, in the dark, and to give up.
-    if (shelf.refused && out?.plan?.retry && !signal.aborted && performance.now() - began < 9000) {
+    // What was refused before a line of it was heard is written again here, by who
+    // knows why it was refused. The page used to ask for the same thing again, in
+    // the dark, with "preciso de mais um instante". An evening of lessons had it in
+    // one request with a photo out of four.
+    if (shelf.refused && out?.plan?.retry && !signal.aborted && performance.now() - began < 10500) {
       const next = {},
         other = await teach(call, question, context, budget, signal, photos, emit || preview, mark, progressive, Object.assign(next, { recusado: shelf.refused }));
       mark("second_try", performance.now() - began, other?.plan?.retry ? "rejected" : "ok");
       if (other?.plan && !other.plan.retry) (out = other), Object.assign(shelf, next);
+      // Two were read and refused. A third one, asked for by the page, would only
+      // make the learner wait.
+      else if (out?.plan) out.plan.tentou = true;
     }
     // The page keeps the year that was noticed and sends it back with the next request.
     if (out?.plan && out.route?.nivel) Object.assign(out.plan, { nivel: out.route.nivel, certeza: out.route.certeza });
@@ -2505,10 +2509,10 @@ async function teach(
       mark("lesson_mend", ms(), chosen ? "filled" : lines ? "rejected" : "timeout");
     }
   }
-  if (!chosen && ["practice", "hint"].includes(route.format) && result?.plan && !photos.length)
+  if (!chosen && verdict && result?.plan && !released.length && !c.abertura && !shelf.recusado)
     shelf.refused = {
       versao: [result.plan, ...(result.plan.sequence || [])].flatMap((p) => [...(p.rows || []).flatMap((r) => [r.ink, r.speech]), p.say, p.check]).filter(Boolean).join(" ").slice(0, 700),
-      motivo: String(notes.erro || spoken.erro || { missing: "falta um dado", speech: "a fala afirma algo errado", gap: "falta um passo que o aluno ainda não viu", calculation: "uma conta está errada", uncertain: "a pergunta aceita mais de uma resposta" }[notes.reason] || "o revisor não a aprovou").slice(0, 240),
+      motivo: String(notes.erro || notes.photo || spoken.erro || { missing: "falta um dado", fact: "um fato está errado", speech: "a fala afirma algo errado", gap: "falta um passo que o aluno ainda não viu", calculation: "uma conta está errada", uncertain: "a pergunta aceita mais de uma resposta" }[notes.reason] || "o revisor não a aprovou").slice(0, 240),
     };
   if (!chosen) return rescue(verdict ? "conflict" : "unavailable");
   // The opening arrived after this version was ready: what it says of the data

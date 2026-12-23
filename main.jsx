@@ -28,6 +28,8 @@ import { Drawing } from "./Drawing.jsx";
 import { figureKey } from "./figures.js";
 import { Visual } from "./Visual.jsx";
 import "@fontsource-variable/manrope/index.css";
+// "4 m" does not end a line with the four and begin the next with the metre.
+const measured = (t) => t.replace(/(\d) (?=(?:[mckdµ]?m|[mk]?g|t|[mµ]?s|min|h|m?[lL]|k?[JNWVA]|k?cal|mol|°C|K|Hz|Pa|km\/h|m\/s)[²³]?(?![\p{L}\d]))/gu, "$1\u00a0");
 const Ink = React.memo(function Ink({ row, point, zoom, paused, pointer }) {
   const formula = useRef(null);
   const [offscreen, hide] = useState(false);
@@ -141,7 +143,7 @@ const Ink = React.memo(function Ink({ row, point, zoom, paused, pointer }) {
             }}
           />
         ) : row.turn ? (
-          piece.text.split(/(\s+)/).map((word, i) =>
+          measured(piece.text).split(/(\s+)/).map((word, i) =>
             !word || /^\s+$/.test(word) ? (
               word
             ) : (

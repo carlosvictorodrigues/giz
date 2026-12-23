@@ -193,15 +193,16 @@ test("um plano recuperado não ignora o julgamento de conteúdo nem esconde cont
       {},
       new AbortController().signal,
     );
+  // Recusado, é escrito outra vez, lido outra vez, e recusado outra vez.
   const blocked = await run();
-  assert.equal(seen, 1);
+  assert.equal(seen, 2);
   assert.equal(blocked.review.status, "conflict");
   assert.equal(blocked.plan.rows.length, 0);
   ref.steps[2].speech = "83.";
   const { plan } = proposal(ref);
   assert.ok(inspectSteps(plan).some((c) => !c.ok && c.spoken));
   const wrong = await run();
-  assert.equal(seen, 1);
+  assert.equal(seen, 2, "a conta falsa nem chega a quem julga");
   assert.equal(wrong.review.status, "conflict");
   assert.equal(wrong.plan.rows.length, 0);
 });

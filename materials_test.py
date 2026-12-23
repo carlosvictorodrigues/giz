@@ -48,8 +48,11 @@ with sync_playwright() as pw:
  p.goto(base);p.wait_for_timeout(400)
  p.get_by_text('Enviar fotos pelo celular').click()
  qr=p.locator('.phone-link img');qr.wait_for(timeout=7000)
- raw=qr.screenshot()
- url=cv2.QRCodeDetector().detectAndDecode(cv2.imdecode(np.frombuffer(raw,dtype=np.uint8),1))[0]
+ url=''
+ for _ in range(12):  # a imagem pode ainda estar aparecendo
+  raw=qr.screenshot();url=cv2.QRCodeDetector().detectAndDecode(cv2.imdecode(np.frombuffer(raw,dtype=np.uint8),1))[0]
+  if url:break
+  p.wait_for_timeout(250)
  check(url.startswith('https://') and '#' in url,'QR local legível')
  phone=b.new_page(viewport={'width':390,'height':844},ignore_https_errors=True)
  phone.on('pageerror',pageerror)

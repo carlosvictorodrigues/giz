@@ -560,7 +560,7 @@ export function director(board, paint, send, request, options = {}) {
     if (!options.adaptive || plan.mode === "pause") return;
     // The lesson already began. Go on from the board instead of announcing a
     // problem that the learner cannot solve. A side question is not over yet.
-    if (plan.control && plan.retry) {
+    if (plan.control && plan.retry && !plan.tentou) {
       phase(board, "listening");
       if (
         again(
@@ -1320,8 +1320,8 @@ export function director(board, paint, send, request, options = {}) {
         return await carryOn(stop, id);
       }
       if (plan.retry || plan.fallback) {
-        if (again(q, "unavailable")) return;
-        if (repeated && plan.retry)
+        if (!plan.tentou && again(q, "unavailable")) return;
+        if ((repeated || plan.tentou) && plan.retry)
           // In the middle of a lesson, going on helps more than asking the
           // learner to choose where a failed explanation should begin.
           plan.say = way.next()
