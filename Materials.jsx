@@ -1,5 +1,5 @@
 import { itemNumber } from "./references.js";
-import { Settings } from "./Settings.jsx";
+import { Settings, OnPhone } from "./Settings.jsx";
 import { Icon } from "./Icon.jsx";
 import React, { useRef, useEffect, useState } from "react";
 import "./materials.css";
@@ -255,9 +255,9 @@ export function Photos({ book: b }) {
           <button onClick={shoot} disabled={b.pages.length >= 12}>
             <Icon name="photo" /> Abrir a câmera
           </button>
-          {!b.linked && (
+          {!b.linked && !b.onPhone && (
             <button onClick={b.pair}>
-              <Icon name="phone" /> Conectar o celular
+              <Icon name="phone" /> Enviar fotos pelo celular
             </button>
           )}
           {b.live && (
@@ -331,11 +331,11 @@ export function Materials({ book: b }) {
       )}
       {b.panel && (
         <div className="veil" onClick={(e) => e.target === e.currentTarget && b.shut()}>
-          <div role="dialog" aria-modal="true" aria-label={b.tab === "prefs" ? "Configurações" : "Fotos"} className={"drawer " + (b.tab === "prefs" ? "" : "ruled")} tabIndex="-1" ref={drawer}>
+          <div role="dialog" aria-modal="true" aria-label={{ prefs: "Configurações", celular: "Aula no celular" }[b.tab] || "Fotos"} className={"drawer " + (["prefs", "celular"].includes(b.tab) ? "" : "ruled")} tabIndex="-1" ref={drawer}>
             <button className="drawer-out" onClick={b.shut} aria-label="Fechar">
               <Icon name="close" />
             </button>
-            {b.tab === "prefs" ? <Settings book={b} /> : <Photos book={b} />}
+            {b.tab === "prefs" ? <Settings book={b} /> : b.tab === "celular" ? <OnPhone book={b} /> : <Photos book={b} />}
           </div>
         </div>
       )}

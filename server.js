@@ -5,6 +5,7 @@ import { voiceRate } from "./prices.js";
 import { dollar } from "./exchange.js";
 import { askOpenAI, ending, forgetKey, looksLikeKey, savedKey, savedModels, saveKey, saveModels, tidyKey } from "./vault.js";
 import { attachPairing } from "./pairing.js";
+import { phoneDoor } from "./phone-door.js";
 import { inspect, locate, imageOK } from "./pages.js";
 import { preview } from "vite";
 import { randomUUID } from "node:crypto";
@@ -43,6 +44,11 @@ const checked = async (candidate) => {
 // One after the other: a key forgotten while it was being kept stays forgotten.
 let keeping = Promise.resolve();
 async function configure(url, data) {
+  if (url === "/api/phone") {
+    if (data.abrir !== true) return [200, (door.close(), door.state())];
+    const opened = await door.open();
+    return [opened.erro ? 409 : 200, opened];
+  }
   if (url === "/api/key") {
     if (data.esquecer === true) {
       key = origem = "";
@@ -80,7 +86,8 @@ async function configure(url, data) {
   return [200, settingsNow()];
 }
 const desktop = "aula_" + port + "=" + randomUUID();
-let connecting = 0;
+let connecting = 0,
+  door = null;
 const tickets = new Map(),
   calls = [];
 // Ready before the first lesson, and asked again when it gets old.
@@ -108,10 +115,12 @@ async function api(req, res, next) {
       req.method === "GET" &&
       ["/", "/index.html"].includes(req.url.split("?")[0])
     )
-      res.setHeader(
-        "Set-Cookie",
-        desktop + "; HttpOnly; Path=/api; SameSite=Strict",
-      );
+      // The pass of this computer does not go to a telephone.
+      if (!req.phone)
+        res.setHeader(
+          "Set-Cookie",
+          desktop + "; HttpOnly; Path=/api; SameSite=Strict",
+        );
     return next();
   }
   const reply = (status, data = {}) => {
@@ -119,8 +128,9 @@ async function api(req, res, next) {
     res.end(JSON.stringify(data));
   };
   if (req.url === "/api/status")
-    return reply(200, { enabled: Boolean(key || opening), voiceProfiles: true, ...settingsNow() });
-  const setting = ["/api/key", "/api/models", "/api/settings"].includes(req.url);
+    return reply(200, req.phone ? { enabled: Boolean(key || opening), voiceProfiles: true, noCelular: true } : { enabled: Boolean(key || opening), voiceProfiles: true, ...settingsNow(), celular: door?.state() });
+  const setting = ["/api/key", "/api/models", "/api/settings", "/api/phone"].includes(req.url);
+  if (setting && req.phone) return reply(403);
   // Without a key a lesson can still be ended.
   const free = setting || ["/api/end", "/api/metrics"].includes(req.url);
   if (!key && !free) await opening;
@@ -138,6 +148,7 @@ async function api(req, res, next) {
       "/api/key",
       "/api/models",
       "/api/settings",
+      "/api/phone",
     ].includes(req.url) ||
     req.headers.origin !== origin ||
     req.headers["content-type"] !== "application/json"
@@ -479,5 +490,6 @@ const server = await preview({
   ],
 });
 attachPairing(server.httpServer, origin);
+door = phoneDoor(server.httpServer, { host: host + ":" + port, origin, cookie: desktop });
 void dollar();
 server.printUrls();

@@ -90,7 +90,8 @@
   position: fixed;
   top: 16px;
   left: 16px;
-  z-index: 3;
+  /* Over the strip where the older lines end. */
+  z-index: 4;
   display: flex;
   align-items: stretch;
   max-width: calc(100vw - 400px);

@@ -374,6 +374,8 @@ export function notebook(refresh) {
     refresh();
   };
   b.pair = async () => {
+    // On the telephone itself, its own camera is at hand.
+    if (b.onPhone) return b.open();
     b.unlink();
     b.pairing = true;
     // On the first screen the page of the photos is already open.

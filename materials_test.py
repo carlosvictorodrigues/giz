@@ -46,7 +46,7 @@ with sync_playwright() as pw:
  synthetic(p,camera)
  if not live:p.route('**/api/**',lambda r:r.abort())
  p.goto(base);p.wait_for_timeout(400)
- p.get_by_text('Conectar o celular').click()
+ p.get_by_text('Enviar fotos pelo celular').click()
  qr=p.locator('.phone-link img');qr.wait_for(timeout=7000)
  raw=qr.screenshot()
  url=cv2.QRCodeDetector().detectAndDecode(cv2.imdecode(np.frombuffer(raw,dtype=np.uint8),1))[0]

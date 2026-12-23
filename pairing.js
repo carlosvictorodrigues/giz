@@ -5,7 +5,7 @@ import { networkInterfaces } from "node:os";
 import { WebSocketServer } from "ws";
 import selfsigned from "selfsigned";
 const secret = () => randomBytes(24).toString("base64url");
-const ip = () =>
+export const localAddress = () =>
   Object.values(networkInterfaces())
     .flat()
     .find(
@@ -20,6 +20,7 @@ const ip = () =>
         ),
     )?.address;
 let tls;
+export const certificate = (host) => (tls ??= cert(host));
 async function cert(host) {
   if (process.env.AULA_TLS_CERT && process.env.AULA_TLS_KEY)
     return {
@@ -53,7 +54,7 @@ export function attachPairing(http, origin) {
     desk.handleUpgrade(req, socket, head, (ws) => desk.emit("connection", ws));
   });
   desk.on("connection", async (laptop) => {
-    const host = process.env.AULA_IP || ip();
+    const host = process.env.AULA_IP || localAddress();
     if (
       !host ||
       !/^(127\.0\.0\.1$|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)
@@ -86,8 +87,7 @@ export function attachPairing(http, origin) {
     laptop.once("close", end);
     laptop.on("error", () => laptop.terminate());
     try {
-      tls ??= cert(host);
-      const keys = await tls;
+      const keys = await certificate(host);
       if (laptop.readyState !== 1) return;
       const port = Number(process.env.AULA_PORT || 5274),
         address = "https://" + host + ":" + port;

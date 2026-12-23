@@ -18,6 +18,7 @@ import "katex/dist/katex.min.css";
 import "./style.css";
 import "./theme.css";
 import "./setup.css";
+import "./small.css";
 import "./print.css";
 import { createBoard } from "./director";
 import { connect } from "./live";
@@ -499,6 +500,20 @@ function Board() {
 
   const call = useRef(null),
     lessonOpen = useRef(false);
+  // A telephone puts its screen out after some seconds without a touch, and the
+  // lesson goes with it.
+  useEffect(() => {
+    if (!running || !navigator.wakeLock) return;
+    let lock = null, over = false;
+    const hold = () => document.visibilityState === "visible" && navigator.wakeLock.request("screen").then((l) => (over ? l.release() : (lock = l)), () => {});
+    void hold();
+    document.addEventListener("visibilitychange", hold);
+    return () => {
+      over = true;
+      document.removeEventListener("visibilitychange", hold);
+      void lock?.release().catch(() => {});
+    };
+  }, [running]);
   function stop() {
     setRunning(false);
     if (call.current) call.current();
@@ -651,9 +666,11 @@ function Board() {
   const { night } = book.prefs;
   const tune = (
     <div className="tools">
-      <button className="tune" onClick={book.settings} aria-label="Configurações" title="Configurações">
-        <Icon name="tune" />
-      </button>
+      {!book.onPhone && (
+        <button className="tune" onClick={book.settings} aria-label="Configurações" title="Configurações">
+          <Icon name="tune" />
+        </button>
+      )}
       <button className="tune" id="night" onClick={() => book.configure({ night: !night })} aria-label="Modo noturno" aria-pressed={night} title={night ? "Modo claro" : "Modo noturno"}>
         <Icon name={night ? "sun" : "moon"} />
       </button>
@@ -667,13 +684,22 @@ function Board() {
             <div className="entry-main">
               <h1>{nome}</h1>
               <p className="entry-what">Professor ao vivo</p>
-              {needsKey ? (
+              {book.onPhone && book.semChave ? (
+                <p className="hint">Informe a chave da OpenAI no computador e recarregue esta página.</p>
+              ) : needsKey ? (
                 <KeyForm book={book} />
               ) : (
-                <div className="entry-power">
-                  {power}
-                  <Cost book={book} running={running} />
-                </div>
+                <>
+                  <div className="entry-power">
+                    {power}
+                    <Cost book={book} running={running} />
+                  </div>
+                  {book.celular && !running && (
+                    <button className="quiet elsewhere" onClick={() => (book.celular.ligado ? book.showPhone() : book.openPhone())}>
+                      <Icon name="phone" /> {book.celular.ligado ? "Celular conectado" : "Fazer a aula no celular"}
+                    </button>
+                  )}
+                </>
               )}
               {error && (
                 <p role="alert" className="wrong">

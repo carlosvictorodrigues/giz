@@ -235,3 +235,51 @@ export function Settings({ book: b }) {
     </div>
   );
 }
+const closed = {
+  rede: "Este computador não está em uma rede local, e o celular não pode ser conectado.",
+  porta: "A porta usada pelo celular está ocupada por outro programa.",
+  velho: "Reinicie o programa para usar a aula no celular.",
+};
+// The lesson on the telephone, by a code that is read once.
+export function OnPhone({ book: b }) {
+  const e = b.entrada;
+  return (
+    <div className="settings">
+      <h2>Aula no celular</h2>
+      <div className="phone-link">
+        {b.celular?.ligado ? (
+          <>
+            <strong>Celular conectado</strong>
+            <p className="hint">A aula continua no celular enquanto este computador estiver ligado. O custo é cobrado na mesma chave.</p>
+          </>
+        ) : e?.url ? (
+          <>
+            <strong>Leia o código com a câmera do celular</strong>
+            <img src={e.src} alt="Código para abrir a aula no celular" />
+            <p className="hint">
+              Ele vale por 5 minutos e para um único aparelho.{" "}
+              {e.local
+                ? "O celular precisa estar na mesma rede e mostra um aviso de certificado, porque a conexão é direta com este computador. É preciso autorizar para continuar."
+                : "O celular precisa estar com o Tailscale ligado, na mesma conta deste computador."}
+            </p>
+            {e.local && (
+              <p className="hint">
+                Com o Tailscale nos dois aparelhos não há aviso. Rode uma vez <code>tailscale serve --bg 5275</code> e gere outro código.
+              </p>
+            )}
+            {e.impressao && (
+              <details>
+                <summary>Certificado</summary>
+                {e.impressao}
+              </details>
+            )}
+          </>
+        ) : (
+          <p className={e?.espera ? "hint" : "wrong"} role="status">{e?.espera ? "O código está sendo gerado." : closed[e?.erro] || "O código expirou."}</p>
+        )}
+        {(b.celular?.ligado || e?.url) && <button className="quiet" onClick={b.closePhone}>{b.celular?.ligado ? "Desconectar" : "Cancelar"}</button>}
+        {!b.celular?.ligado && !e?.url && !e?.espera && <button className="quiet" onClick={b.openPhone}>Gerar outro código</button>}
+      </div>
+    </div>
+  );
+}

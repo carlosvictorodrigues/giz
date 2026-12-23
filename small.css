@@ -1,0 +1,143 @@
+/* The lesson on a telephone. Standing, the picture stays at the top and the lines
+   go up under it. Lying down, they are side by side, as on the computer. */
+:root {
+  --board: white;
+}
+[data-theme="dark"] {
+  --board: black;
+}
+@media (max-width: 640px) {
+  .session-bar::before {
+    height: 62px;
+    background: var(--board);
+  }
+  main {
+    padding: 74px 4vw calc(84px + env(safe-area-inset-bottom));
+  }
+  .session-bar {
+    top: 8px;
+    right: 8px;
+  }
+  .session-bar + main::before {
+    display: none;
+  }
+  /* The question that was chosen has a line of its own. It covered the text. */
+  .task-bar {
+    top: 60px;
+    left: 0;
+    right: 0;
+    max-width: none;
+    flex-wrap: nowrap;
+    box-shadow: 0 1px 0 var(--line), 0 -1px 0 var(--line);
+  }
+  .task-bar + .session-bar::before {
+    height: 108px;
+  }
+  .task-bar ~ main {
+    padding-top: 124px;
+  }
+  .task-bar ~ main .illustrated .lesson-aid,
+  .task-bar ~ main .illustrated .lesson-aid:has(.scene:not(.small)) {
+    top: 108px;
+  }
+  .session-bar + .dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  .lesson-page.illustrated {
+    align-content: start;
+  }
+  .illustrated .lesson-aid,
+  .illustrated .lesson-aid:has(.scene:not(.small)) {
+    position: sticky;
+    top: 62px;
+    z-index: 1;
+    width: 100%;
+    padding-block: 6px 12px;
+    background: var(--board);
+  }
+  .illustrated .lesson-aid > svg {
+    max-height: 30svh;
+  }
+  .scene img,
+  .scene.explains:not(.small) img,
+  .scene-lead .scene.explains:not(.small) img {
+    max-height: 33svh;
+  }
+  .scene figcaption,
+  .illustrated .figure-caption {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .scene {
+    gap: 6px;
+  }
+  .scene small {
+    font-size: 10px;
+  }
+  /* A table of words takes the place of the lines it repeats. */
+  .illustrated .scene-lead > .scroll {
+    display: none;
+  }
+  .lesson-aid table {
+    font-size: 15px;
+  }
+  .lesson-aid > .scroll {
+    max-height: 34svh;
+    overflow: auto;
+  }
+  .lesson-aid :is(td, th) {
+    padding: 0.45em 0.7em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .session-bar::before {
+    height: 52px;
+    background: var(--board);
+  }
+  main {
+    padding: 58px 5vw 64px;
+  }
+  .session-bar + main::before {
+    display: none;
+  }
+  .session-bar {
+    top: 6px;
+  }
+  .session-bar button.power,
+  .session-bar .cost > button {
+    height: 40px;
+  }
+  .session-bar + .dock {
+    bottom: 6px;
+  }
+  .lesson-page.illustrated,
+  .lesson-page.illustrated.explained {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 4vw;
+  }
+  .illustrated .lesson-aid,
+  .illustrated .lesson-aid:has(.scene:not(.small)) {
+    position: sticky;
+    top: 56px;
+  }
+  .illustrated .lesson-aid > svg,
+  .scene img,
+  .scene.explains:not(.small) img,
+  .scene-lead .scene.explains:not(.small) img {
+    max-height: 62svh;
+  }
+  .scene figcaption {
+    font-size: 13px;
+  }
+  .lesson-reasoning {
+    font-size: 18px;
+  }
+  .illustrated .scene-lead > .scroll {
+    display: none;
+  }
+}

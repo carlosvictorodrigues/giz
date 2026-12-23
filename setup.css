@@ -989,3 +989,12 @@ button.saved-out:hover {
     display: none;
   }
 }
+button.elsewhere {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.phone-link code {
+  font: 600 0.95em ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}

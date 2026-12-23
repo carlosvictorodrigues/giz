@@ -48,13 +48,18 @@ O ano escolar não é pedido. O nível da explicação é ajustado pelo que o al
 
 As fotos podem ser escolhidas no computador, tiradas pela câmera, enviadas do celular, arrastadas para a página ou coladas. São aceitas até 12 por aula. Para usar o celular, ele precisa estar na mesma rede do computador e ler o código mostrado na tela. O celular envia fotos e não recebe o som da aula.
 
+A aula também pode ser feita no celular, com o computador ligado. O botão Fazer a aula no celular, na página inicial, mostra um código que vale por 5 minutos e para um único aparelho. O celular dá a aula, mas não vê nem altera a chave e os modelos. Há dois caminhos:
+
+- Pela rede local, sem instalar nada. O celular mostra um aviso de certificado, que é preciso autorizar, e o firewall do computador precisa permitir o Node.js na porta 5275.
+- Pelo [Tailscale](https://tailscale.com), instalado nos dois aparelhos com a mesma conta e com HTTPS ativado. Rode uma vez `tailscale serve --bg 5275`. O endereço tem certificado válido e funciona também fora de casa. O programa recusa endereços abertos ao público pelo Funnel.
+
 A lousa é salva no navegador durante a aula. As 40 mais recentes aparecem na página inicial, onde podem ser reabertas, continuadas ou apagadas. O botão PDF abre a impressão do navegador com a aula já arrumada em folha A4, e basta escolher Salvar como PDF.
 
 A tecla P abre as fotos, C abre as configurações e T alterna o modo noturno, que também tem um botão na tela.
 
 ## Dados
 
-O servidor atende apenas o próprio computador, em 127.0.0.1. A exceção é o envio de fotos pelo celular, que abre um segundo endereço na rede local, com convite de uso único, e o fecha quando a aula termina.
+O servidor atende apenas o próprio computador, em 127.0.0.1. As exceções são o envio de fotos e a aula pelo celular, que abrem outro endereço somente quando o usuário pede, com convite de uso único.
 
 A voz, as fotos e os pedidos de imagem são enviados à OpenAI. Fotografias reais de lugares e obras são buscadas na Wikipédia e no Wikimedia Commons, com o crédito na tela, e o navegador as carrega direto de lá. As aulas salvas e as cópias das fotos ficam no navegador, e as cópias das fotos expiram em duas horas. Os registros em `logs/` guardam tempos e códigos de erro, sem o texto da conversa.
 
@@ -70,6 +75,7 @@ A conversa usa o GPT-Live por WebRTC. Quando o aluno faz um pedido, o servidor l
 | Figuras | `storyboard.js`, `figures.js`, `pieces.js`, `Figures.jsx`, `Visual.jsx` |
 | Voz e andamento da aula | `live.js`, `director.js`, `delivery.js` |
 | Página | `main.jsx`, `Materials.jsx`, `Settings.jsx` |
+| Celular | `phone-door.js`, `pairing.js`, `small.css` |
 | Custo | `prices.js`, `exchange.js`, `meter.js` |
 | Aulas salvas e PDF | `packing.js`, `shelf.js`, `print.css` |
 
@@ -79,7 +85,7 @@ A conversa usa o GPT-Live por WebRTC. Quando o aluno faz um pedido, o servidor l
 
 `npm test` roda os testes que não usam a rede, e `npm run check` acrescenta a compilação. Nenhum deles gera custo.
 
-Os testes de tela simulam uma aula no navegador e bloqueiam os serviços pagos. Eles exigem o servidor ligado e Python com `pip install playwright pillow numpy opencv-python pypdf` e `python -m playwright install chromium`. São `smoke.py`, `preferences_test.py`, `materials_test.py`, `photos_test.py`, `cost_test.py`, `lessons_test.py` e `pieces_browser.py`.
+Os testes de tela simulam uma aula no navegador e bloqueiam os serviços pagos. Eles exigem o servidor ligado e Python com `pip install playwright pillow numpy opencv-python pypdf` e `python -m playwright install chromium`. São `smoke.py`, `preferences_test.py`, `materials_test.py`, `photos_test.py`, `cost_test.py`, `lessons_test.py`, `phone_test.py` e `pieces_browser.py`.
 
 ## Recursos incluídos
 
